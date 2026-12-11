@@ -1,0 +1,11 @@
+PALLETS BODEGA (app instalable, funciona sin internet)
+
+1) Sube esta carpeta a Vercel (vercel.com > Add New > Project > sube la carpeta, o usa la CLI: vercel --prod).
+2) Abre el enlace que te da Vercel en Chrome, con internet, una sola vez.
+3) Menu (tres puntos) > Instalar app / Anadir a pantalla de inicio.
+4) Desde ese momento abre sin internet.
+
+PASAR TUS DATOS: en la version de Claude, Exportar (pantalla de pasillos) y guarda el .json.
+En la app nueva, Importar y elige ese archivo.
+
+Para actualizar la app: reemplaza index.html, sube de nuevo y cambia 'bodega-v2' en sw.js por 'bodega-v3'.
