@@ -39,6 +39,11 @@ html.l2,html.l3,html.l2 body,html.l3 body,.sh.l2,.sh.l3{background:color-mix(in 
 .t.f1{background:#2b8a3e;border-color:#2b8a3e;color:#fff}.t.f2{background:#f76707;border-color:#f76707;color:#fff}.t.f3{background:#e03131;border-color:#e03131;color:#fff}
 .t.f1 small,.t.f2 small,.t.f3 small{color:#ffffffd9}
 .lg{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:13px;color:var(--mu)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fd{margin-bottom:8px}.fd label{display:block;min-width:0;font-size:14px;color:var(--mu)}.fd input{margin:2px 0 0;min-width:0;min-height:46px;color:var(--tx)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type=date]{color-scheme:dark}}:root[data-theme="dark"] input[type=date]{color-scheme:dark}
+.grid,.grid .t{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.t.hole{opacity:.3;border:2px dashed var(--tx)}
+.gh{position:fixed;left:0;top:0;margin:0;z-index:8;pointer-events:none;box-shadow:0 10px 24px #0007;outline:3px solid var(--tx);will-change:transform}
 </style></head><body><div id="app"></div><div id="m"></div>
 <script>
 let S={aisles:[],pallets:[]},cur=null,lv=2,M=null,SP=null,q='',cf=false;
@@ -48,6 +53,8 @@ const gp=(a,p,l,s)=>S.pallets.find(x=>x.a==a&&x.p==p&&x.l==l&&(x.s||1)==s);
 const ga=id=>S.aisles.find(a=>a.id==id);
 const fd=e=>{const t=e&&(e.alta||e.t);return t?new Date(t).toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'2-digit'}):''};
 const nm=(a,p)=>(a&&a.names&&a.names[p])||p;
+// Orden en que se muestran los espacios (a.ord). Las tarimas siguen ligadas a su espacio, solo cambia el lugar de la casilla.
+function sps(a){const o=(a.ord||[]).slice(0,a.n);for(let i=1;o.length<a.n;i++)if(!o.includes(i))o.push(i);return o}
 function setNm(v){const a=ga(SP.a);v=v.trim();a.names=a.names||{};if(v&&v!=SP.p)a.names[SP.p]=v;else delete a.names[SP.p];save();const h=$('#ph');if(h)h.textContent='Espacio '+nm(a,SP.p)+' · Nivel '+SP.l;R()}
 const DB=new Promise(r=>{try{const o=indexedDB.open('bodega',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
 async function load(){const d=await DB;if(!d)return;return new Promise(r=>{try{const g=d.transaction('kv').objectStore('kv').get('s');g.onsuccess=()=>r(g.result);g.onerror=()=>r()}catch(e){r()}})}
@@ -60,7 +67,8 @@ async function expo(){const m=$('#bk');try{const b=new Blob([JSON.stringify(S)],
  m.textContent='Respaldo listo ('+S.pallets.length+' tarimas).'}catch(e){m.textContent='No se pudo exportar: '+(e.message||e.code||e)}}
 function impo(el){const f=el.files[0],m=$('#bk');if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.aisles)||!Array.isArray(d.pallets))throw new Error('Archivo no válido');S=d;save();home();$('#bk').textContent='Importado: '+d.aisles.length+' pasillos, '+d.pallets.length+' tarimas.'}catch(e){m.textContent='Error al importar: '+e.message}};fr.readAsText(f)}
 function tint(l){document.documentElement.className=l?'l'+l:''}
-let tab='p',F={q:'',a:'',l:'',d:'',w:'all',t:''},fo=false;
+const F0={a:'',l:'',d:'',w:'all',t:'',x:'',f1:'',f2:''};
+let tab='p',F={q:'',o:'m',...F0},fo=false;
 const DEPS=['PGC comestible','PGC no comestible','Variedades','Ropa','Electro'];
 const nav=()=>`<div class="tabs" style="margin-top:0"><button class="${tab=='p'?'on':''}" onclick="tab='p';home()">🏬 Pasillos</button><button class="${tab=='b'?'on':''}" onclick="tab='b';home()">🔎 Buscar</button></div>`;
 function home(){tint();if(tab=='b')return srch();
@@ -69,41 +77,79 @@ function home(){tint();if(tab=='b')return srch();
   <h3>Nuevo pasillo</h3>
   <div class="row"><input id="an" placeholder="Nombre (ej. Pasillo A)"><input id="ap" type="number" min="1" value="20" placeholder="Posiciones"></div>
   <button onclick="addA()" style="width:100%">Agregar pasillo</button><h3 style="margin-top:22px">Respaldo de datos</h3><div class="row" style="margin-bottom:8px"><button class="g" onclick="expo()">⬇️ Exportar</button><label class="bt">⬆️ Importar<input type="file" accept=".json,application/json" hidden onchange="impo(this)"></label></div><p class="mu" id="bk">Importar reemplaza los datos de este dispositivo.</p>`}
-const nf=()=>['a','l','d','t'].filter(k=>F[k]).length+(F.w!='all'?1:0);
+const al=p=>p.alta||p.t||0;
+const dd=(s,k)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+(k||0)).getTime()};
+// Rango de fechas activo: [desde, hasta) en milisegundos, o null si no hay filtro de fecha
+function dr(){const n=new Date(),{t,x}=F;let {f1,f2}=F;
+  if(t=='h')return[new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),1/0];
+  if(t=='w'||t=='m')return[Date.now()-(t=='w'?7:30)*864e5,1/0];
+  if(t=='r'){if(f1&&f2&&f1>f2)[f1,f2]=[f2,f1];return f1||f2?[f1?dd(f1):1,f2?dd(f2,1):1/0]:null}
+  if(!t||!x)return null;
+  return t=='b'?[1,dd(x)]:t=='s'?[dd(x,1),1/0]:[dd(x),dd(x,1)]}
+function dtx(){const f=s=>s.split('-').reverse().join('/'),{t,x}=F;let {f1,f2}=F;if(!dr())return'';
+  if(t=='r'){if(f1&&f2&&f1>f2)[f1,f2]=[f2,f1];return f1&&f2?`del ${f(f1)} al ${f(f2)}`:f1?'desde el '+f(f1):'hasta el '+f(f2)}
+  return{h:'hoy',w:'últimos 7 días',m:'últimos 30 días',b:'antes del '+f(x),s:'después del '+f(x),x:'el '+f(x)}[t]}
+const nf=()=>['a','l','d'].filter(k=>F[k]).length+(F.w!='all'?1:0)+(dr()?1:0);
+const fl=()=>`Filtros${nf()?' ('+nf()+')':''} ${fo?'▴':'▾'}`;
+function sd(k,v){F[k]=v;$('#fb').textContent=fl();rs()}
 const op=(arr,sel)=>arr.map(x=>`<option value="${esc(x[0])}" ${x[0]==sel?'selected':''}>${esc(x[1])}</option>`).join('');
 function sf(k,v){F[k]=v;srch()}
 function sx(){const x=$('#qx');if(x)x.style.display=F.q?'':'none'}
 function srch(){
-  const pn=`<div class="card" style="display:block"><div class="mu">Pasillo</div><select onchange="sf('a',this.value)">${op([['','Todos'],...S.aisles.map(a=>[a.id,a.name])],F.a)}</select>
+  const dt=(k,l)=>`<label>${l}<input type="date" value="${F[k]}" onchange="sd('${k}',this.value)"></label>`;
+  const pn=`<div class="card" style="display:block"><div class="mu">Fecha de alta</div><select onchange="sf('t',this.value)">${op([['','Cualquiera'],['r','Desde – hasta'],['b','Antes de'],['s','Después de'],['x','Un día exacto'],['h','Hoy'],['w','Últimos 7 días'],['m','Últimos 30 días']],F.t)}</select>
+  ${F.t=='r'?`<div class="row fd">${dt('f1','Desde')}${dt('f2','Hasta')}</div>`:'bsx'.includes(F.t||'-')?`<div class="fd">${dt('x',{b:'Antes del día',s:'Después del día',x:'Día'}[F.t])}</div>`:''}
+  <div class="mu">Pasillo</div><select onchange="sf('a',this.value)">${op([['','Todos'],...S.aisles.map(a=>[a.id,a.name])],F.a)}</select>
   <div class="mu">Nivel</div><select onchange="sf('l',this.value)">${op([['','Todos'],[2,'Nivel 2'],[3,'Nivel 3']],F.l)}</select>
   <div class="mu">Departamento</div><select onchange="sf('d',this.value)">${op([['','Todos'],...DEPS.map(d=>[d,d])],F.d)}</select>
   <div class="mu">Buscar el texto en</div><select onchange="sf('w',this.value)">${op([['all','Todo'],['p','Producto'],['n','Descripción / notas'],['e','Nombre del espacio']],F.w)}</select>
-  <div class="mu">Fecha de alta</div><select onchange="sf('t',this.value)">${op([['','Cualquiera'],['h','Hoy'],['w','Últimos 7 días'],['m','Últimos 30 días']],F.t)}</select>
-  <button class="g" style="width:100%;margin-top:4px" onclick="F={q:F.q,a:'',l:'',d:'',w:'all',t:''};srch()">Limpiar filtros</button></div>`;
+  <button class="g" style="width:100%;margin-top:4px" onclick="Object.assign(F,F0);srch()">Limpiar filtros</button></div>`;
   $('#app').innerHTML=nav()+`<div class="sb"><input id="q" placeholder="Buscar producto, nota, espacio…" value="${esc(F.q)}" oninput="F.q=this.value;sx();rs()"><button id="qx" class="x" style="${F.q?'':'display:none'}" onclick="F.q='';$('#q').value='';sx();rs();$('#q').focus()">✕</button></div>
-  <button class="g" style="width:100%;margin-bottom:8px" onclick="fo=!fo;srch()">Filtros${nf()?' ('+nf()+')':''} ${fo?'▴':'▾'}</button>${fo?pn:''}<div id="res"></div>`;rs()}
-function mt(p){const a=ga(p.a);if(!a)return false;
+  <div class="mu">Ordenar por</div><select onchange="F.o=this.value;rs()">${op([['m','Últimos cambios'],['v','Fecha de alta: más viejas primero'],['n','Fecha de alta: más nuevas primero']],F.o)}</select>
+  <button id="fb" class="g" style="width:100%;margin-bottom:8px" onclick="fo=!fo;srch()">${fl()}</button>${fo?pn:''}<div id="res"></div>`;rs()}
+function mt(p,D){const a=ga(p.a);if(!a)return false;
   if(F.a&&p.a!=F.a)return false;if(F.l&&p.l!=F.l)return false;if(F.d&&p.dep!=F.d)return false;
-  if(F.t){const t=p.alta||p.t||0;if(F.t=='h'?new Date(t).toDateString()!=new Date().toDateString():Date.now()-t>(F.t=='w'?7:30)*864e5)return false}
+  if(D&&(al(p)<D[0]||al(p)>=D[1]))return false;
   const q=F.q.trim().toLowerCase();if(!q)return true;
   const hay=(F.w=='p'?p.sku:F.w=='n'?p.notes:F.w=='e'?nm(a,p.p):[p.sku,p.notes,nm(a,p.p),a.name,p.dep].join(' '))||'';
   return q.split(/\s+/).every(w=>hay.toLowerCase().includes(w))}
 function gor(a,p,l,s){go(a,l);SP={a,p,l};openP(a,p,l,s)}
-function rs(){const r=$('#res');if(!r)return;const crit=F.q.trim()||nf();
-  let L=S.pallets.filter(mt).sort((x,y)=>(y.t||y.alta||0)-(x.t||x.alta||0));const tot=L.length;if(!crit)L=L.slice(0,30);
-  r.innerHTML=`<p class="mu">${crit?tot+' resultado'+(tot==1?'':'s'):'Más recientes · escribe o usa filtros para buscar'}</p>`+(L.map(p=>{const a=ga(p.a);return `<div class="card" onclick="gor('${p.a}',${p.p},${p.l},${p.s||1})"><div><b>${esc(p.sku||p.dep||'(sin producto)')}</b><div class="mu">${esc(a.name)} · Espacio ${esc(nm(a,p.p))} · Tarima ${p.s||1}</div>${p.notes?'<div class="mu">'+esc(p.notes.slice(0,60))+'</div>':''}<div class="mu">${p.dep?esc(p.dep)+' · ':''}Alta ${fd(p)}${p.ph&&p.ph.length?' · 📷'+p.ph.length:''}</div></div><span class="lb l${p.l}" style="padding:4px 9px;margin:0;font-size:12px">NIVEL ${p.l}</span></div>`}).join('')||'<p class="mu">Sin resultados.</p>')}
+function rs(){const r=$('#res');if(!r)return;const crit=F.q.trim()||nf(),D=dr(),x=F.o!='m',so={m:(x,y)=>(y.t||y.alta||0)-(x.t||x.alta||0),v:(x,y)=>(al(x)||1/0)-(al(y)||1/0)||0,n:(x,y)=>al(y)-al(x)}[F.o];
+  let L=S.pallets.filter(p=>mt(p,D)).sort(so);const tot=L.length;if(!crit&&!x)L=L.slice(0,30);
+  r.innerHTML=`<p class="mu">${crit?tot+' resultado'+(tot==1?'':'s')+(D?' · Alta '+dtx():''):x?'Todas las tarimas ('+tot+')':'Más recientes · escribe o usa filtros para buscar'}</p>`+(L.map(p=>{const a=ga(p.a);return `<div class="card" onclick="gor('${p.a}',${p.p},${p.l},${p.s||1})"><div><b>${esc(p.sku||p.dep||'(sin producto)')}</b><div class="mu">${esc(a.name)} · Espacio ${esc(nm(a,p.p))} · Tarima ${p.s||1}</div>${p.notes?'<div class="mu">'+esc(p.notes.slice(0,60))+'</div>':''}<div class="mu">${p.dep?esc(p.dep)+' · ':''}Alta ${fd(p)}${p.ph&&p.ph.length?' · 📷'+p.ph.length:''}</div></div><span class="lb l${p.l}" style="padding:4px 9px;margin:0;font-size:12px">NIVEL ${p.l}</span></div>`}).join('')||'<p class="mu">Sin resultados.</p>')}
 function addA(){const n=$('#an').value.trim(),p=Math.max(1,parseInt($('#ap').value)||20);if(!n)return;S.aisles.push({id:uid(),name:n,n:p});save();home()}
 function chooseLv(id){cur=id;cf=false;tint();const a=ga(id);$('#app').innerHTML=`<div class="row" style="align-items:center"><button class="g" style="flex:0" onclick="home()">${tab=='b'?'‹ Buscar':'‹ Pasillos'}</button><h1 style="margin:0;flex:2">${esc(a.name)}</h1></div><p class="mu">¿En qué nivel vas a trabajar?</p>${[2,3].map(l=>{const n=S.pallets.filter(p=>p.a==id&&p.l==l).length;return `<button class="lb l${l}" style="width:100%;border:0;font-size:22px;padding:28px 10px;margin-bottom:14px" onclick="go('${id}',${l})">NIVEL ${l}<div style="font-size:14px;font-weight:500">${n} de ${a.n*3} tarimas ocupadas</div></button>`}).join('')}`}
 function go(id,l){cur=id;if(l)lv=l;cf=false;aisle()}
 function aisle(){const a=ga(cur);if(!a)return home();tint(lv);
   $('#app').innerHTML=`<div class="row" style="align-items:center"><button class="g" style="flex:0" onclick="home()">${tab=='b'?'‹ Buscar':'‹ Pasillos'}</button><h1 style="margin:0;flex:2">${esc(a.name)}</h1></div>
   <div class="lb l${lv}">NIVEL ${lv}</div><div class="tabs">${[2,3].map(l=>`<button class="${l==lv?'on':''}" onclick="lv=${l};aisle()">Nivel ${l}</button>`).join('')}</div>
-  <div class="grid">${Array.from({length:a.n},(_,i)=>{const c=S.pallets.filter(x=>x.a==a.id&&x.p==i+1&&x.l==lv).length;return `<button class="t f${c}" onclick="openPos('${a.id}',${i+1},${lv})">${esc(nm(a,i+1))}<small>${c>2?'lleno':(3-c)+(c==2?' libre':' libres')}</small></button>`}).join('')}</div>
+  <div class="grid">${sps(a).map(p=>{const c=S.pallets.filter(x=>x.a==a.id&&x.p==p&&x.l==lv).length;return `<button class="t f${c}" data-p="${p}" onclick="openPos('${a.id}',${p},${lv})">${esc(nm(a,p))}<small>${c>2?'lleno':(3-c)+(c==2?' libre':' libres')}</small></button>`}).join('')}</div>
   <div class="lg"><span><i style="background:#2b8a3e"></i>2 libres</span><span><i style="background:#f76707"></i>1 libre</span><span><i style="background:#e03131"></i>Lleno</span></div>
+  <p class="mu">✋ Deja presionada una casilla y arrástrala para cambiarla de lugar.</p>
   <h3>Ajustes del pasillo</h3>
   <div class="mu">Nombre</div><input value="${esc(a.name)}" onchange="ga(cur).name=this.value;save();aisle()">
   <div class="mu">Número de espacios (cada uno con 3 tarimas)</div><input type="number" min="1" value="${a.n}" onchange="ga(cur).n=Math.max(1,+this.value||1);save();aisle()">
   <button class="d" onclick="delA()">${cf?'Toca otra vez para borrar pasillo y sus pallets':'Eliminar pasillo'}</button>`}
+// Arrastrar casillas: dejar presionado, mover, soltar
+let LP=null,DG=null,NC=0;
+const lpOff=()=>{if(LP){clearTimeout(LP.h);LP=null}};
+function dgStart(){const {t,x,y,id}=LP;LP=null;if(!t.isConnected)return;const g=t.parentNode,gr=g.getBoundingClientRect(),ids=sps(ga(cur)),el={};[...g.children].forEach(b=>el[b.dataset.p]=b);
+  const sl=ids.map(p=>{const b=el[p].getBoundingClientRect();return{x:b.left-gr.left,y:b.top-gr.top,w:b.width,h:b.height}}),b=t.getBoundingClientRect(),gh=t.cloneNode(true);
+  gh.classList.add('gh');gh.removeAttribute('onclick');gh.style.width=b.width+'px';gh.style.height=b.height+'px';document.body.appendChild(gh);t.classList.add('hole');
+  DG={g,t,id,gh,el,sl,ids,ini:ids.join(),old:[...ids],p:+t.dataset.p,x,y,ox:x-b.left,oy:y-b.top};try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}dgMove();requestAnimationFrame(dgScroll)}
+function dgOrder(ids){const prev=DG.ids;DG.ids=ids;ids.forEach((p,k)=>{const b=DG.el[p],f=DG.sl[prev.indexOf(p)],to=DG.sl[k];b.style.order=k;if(p!=DG.p&&f!==to&&b.animate)b.animate([{transform:`translate(${f.x-to.x}px,${f.y-to.y}px)`},{transform:'none'}],{duration:150,easing:'ease-out'})})}
+function dgMove(){const d=DG,gr=d.g.getBoundingClientRect(),x=d.x-gr.left,y=d.y-gr.top;d.gh.style.transform=`translate(${d.x-d.ox}px,${d.y-d.oy}px) scale(1.12)`;
+  let k=0,m=1/0;d.sl.forEach((s,i)=>{const q=Math.hypot(s.x+s.w/2-x,s.y+s.h/2-y);if(q<m){m=q;k=i}});
+  if(d.ids[k]!=d.p){const o=d.ids.filter(p=>p!=d.p);o.splice(k,0,d.p);dgOrder(o)}}
+function dgScroll(){if(!DG)return;const E=80,h=innerHeight,v=DG.y<E?DG.y-E:DG.y>h-E?DG.y-h+E:0;if(v){const y=scrollY;scrollBy(0,Math.max(-14,Math.min(14,v/5)));if(scrollY!=y)dgMove()}requestAnimationFrame(dgScroll)}
+function dgEnd(ok){const d=DG;if(!d)return;if(!ok)dgOrder(d.old);d.gh.remove();d.t.classList.remove('hole');DG=null;NC=Date.now()+350;if(ok&&d.ids.join()!=d.ini){ga(cur).ord=d.ids;save()}}
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.grid .t');if(!t||!e.isPrimary||e.button||DG)return;lpOff();LP={t,x:e.clientX,y:e.clientY,id:e.pointerId,h:setTimeout(dgStart,350)}});
+document.addEventListener('pointermove',e=>{if(LP&&e.pointerId==LP.id&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>10)lpOff();if(DG&&e.pointerId==DG.id){DG.x=e.clientX;DG.y=e.clientY;dgMove()}});
+document.addEventListener('pointerup',e=>{lpOff();if(DG&&e.pointerId==DG.id)dgEnd(true)});
+document.addEventListener('pointercancel',e=>{lpOff();if(DG&&e.pointerId==DG.id)dgEnd(false)});
+document.addEventListener('touchmove',e=>{if(DG&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.grid'))e.preventDefault()});
+document.addEventListener('click',e=>{if(Date.now()<NC){NC=0;e.stopPropagation();e.preventDefault()}},true);
 function delA(){if(!cf){cf=true;return aisle()}S.pallets=S.pallets.filter(p=>p.a!=cur);S.aisles=S.aisles.filter(a=>a.id!=cur);save();home()}
 function openPos(a,p,l){SP={a,p,l};pick()}
 function pick(){const t=[1,2,3].map(n=>{const e=gp(SP.a,SP.p,SP.l,n);return `<button class="t" style="height:auto;padding:14px;flex-direction:row;justify-content:space-between;width:100%;margin-bottom:8px;${e?'border:2px solid var(--ok)':''}" onclick="openP('${SP.a}',${SP.p},${SP.l},${n})"><span>Tarima ${n}</span><small>${e?esc(e.sku||e.dep||'ocupada')+(e.ph.length?' 📷'+e.ph.length:'')+' · '+fd(e):'vacía'}</small></button>`}).join('');$('#m').innerHTML=`<div class="ov" onclick="if(event.target==this){SP=null;mod()}"><div class="sh l${SP.l}"><div class="lb l${SP.l}">NIVEL ${SP.l}</div><h2 id="ph" style="margin:0 0 4px">Espacio ${esc(nm(ga(SP.a),SP.p))} · Nivel ${SP.l}</h2><div class="mu" style="margin-bottom:10px">${esc(ga(SP.a).name)}</div><div class="mu">Nombre del espacio (ej. 3014)</div><input value="${esc(nm(ga(SP.a),SP.p))}" onchange="setNm(this.value)"><div class="mu" style="margin-bottom:6px">Elige la tarima:</div>${t}<button class="g" style="width:100%" onclick="SP=null;mod()">Cerrar</button></div></div>`}
@@ -122,9 +168,9 @@ function mod(){if(!M)return SP?pick():$('#m').innerHTML='';
   </div></div>`}
 async function addPh(el){const fs=[...el.files];for(const f of fs){const s=await shrink(f);if(s)M.ph.push(s)}mod()}
 let ST=null,MV=null;
-function mv(){const a=ga(MV.a),o=(arr,sel)=>arr.map(x=>`<option value="${x[0]}" ${x[0]==sel?'selected':''}>${esc(x[1])}</option>`).join(''),sp=Array.from({length:a.n},(_,i)=>[i+1,nm(a,i+1)]),d=gp(MV.a,MV.p,MV.l,MV.s),same=MV.a==M.a&&MV.p==M.p&&MV.l==M.l&&MV.s==M.s;
+function mv(){const a=ga(MV.a),o=(arr,sel)=>arr.map(x=>`<option value="${x[0]}" ${x[0]==sel?'selected':''}>${esc(x[1])}</option>`).join(''),sp=sps(a).map(p=>[p,nm(a,p)]),d=gp(MV.a,MV.p,MV.l,MV.s),same=MV.a==M.a&&MV.p==M.p&&MV.l==M.l&&MV.s==M.s;
 $('#m').innerHTML=`<div class="ov" onclick="if(event.target==this){MV=null;mod()}"><div class="sh l${MV.l}"><div class="lb l${MV.l}">NIVEL ${MV.l}</div><h2 style="margin:0 0 10px">Mover tarima</h2>
-<div class="mu">Pasillo</div><select onchange="MV.a=this.value;MV.p=1;mv()">${o(S.aisles.map(x=>[x.id,x.name]),MV.a)}</select>
+<div class="mu">Pasillo</div><select onchange="MV.a=this.value;MV.p=sps(ga(MV.a))[0];mv()">${o(S.aisles.map(x=>[x.id,x.name]),MV.a)}</select>
 <div class="mu">Nivel</div><select onchange="MV.l=+this.value;mv()">${o([[2,'Nivel 2'],[3,'Nivel 3']],MV.l)}</select>
 <div class="mu">Espacio</div><select onchange="MV.p=+this.value;mv()">${o(sp,MV.p)}</select>
 <div class="mu">Tarima</div><select onchange="MV.s=+this.value;mv()">${o([[1,'Tarima 1'],[2,'Tarima 2'],[3,'Tarima 3']],MV.s)}</select>
