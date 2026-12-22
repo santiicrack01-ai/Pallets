@@ -4,145 +4,140 @@
 <title>Pallets Bodega</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#d9480f"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f5f5f2;--card:#fff;--tx:#1d1d1b;--mu:#6b6b66;--ac:#d9480f;--bd:#deded8;--ok:#2b8a3e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#232321;--tx:#f0f0ec;--mu:#9a9a93;--bd:#383835;--ok:#51cf66}}
-:root[data-theme="dark"]{--bg:#161615;--card:#232321;--tx:#f0f0ec;--mu:#9a9a93;--bd:#383835;--ok:#51cf66}
+:root{--bg:#f5f5f2;--card:#fff;--tx:#1d1d1b;--mu:#63635e;--ac:#d9480f;--bd:#deded8;--ok:#2b8a3e;--bad:#c92a2a;--warn:#a85a00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#232321;--tx:#f0f0ec;--mu:#a5a59d;--bd:#3b3b38;--ok:#51cf66;--bad:#ff8787;--warn:#ffc078;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--card:#232321;--tx:#f0f0ec;--mu:#a5a59d;--bd:#3b3b38;--ok:#51cf66;--bad:#ff8787;--warn:#ffc078;color-scheme:dark}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
-#app{max-width:640px;margin:0 auto;padding:14px}
-h1{font-size:21px;margin:4px 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{min-width:0}[hidden]{display:none!important}
+#app{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:21px;margin:4px 0 12px}h2{font-size:20px;margin:0 0 4px}h3{font-size:17px;margin:22px 0 8px}p{margin:8px 0}
 input,textarea,select,button{font:inherit;color:inherit}
-input,textarea,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-bottom:8px}
-button{border:0;border-radius:10px;padding:11px 14px;background:var(--ac);color:#fff;font-weight:600}
-button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
-button.d{background:#c92a2a}
-.bt{display:block;text-align:center;padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--bd);font-weight:600;cursor:pointer}
+input,textarea,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-bottom:8px;min-height:46px}
+button{border:0;border-radius:10px;padding:11px 14px;min-height:44px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1c7ed6;outline-offset:1px}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}button.d{background:#c92a2a}.w{width:100%;margin-bottom:8px}
+.mu{color:var(--mu);font-size:14px}.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.row{display:flex;gap:8px}.row>*{flex:1}
+label.f{display:block;font-size:14px;color:var(--mu)}label.f>*{color:var(--tx);font-size:16px;margin-top:2px}
+.bt{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--card);border:1px solid var(--bd);font-weight:600;cursor:pointer}
 .l2{--tint:#f08c00}.l3{--tint:#1c7ed6}
 html.l2,html.l3,html.l2 body,html.l3 body,.sh.l2,.sh.l3{background:color-mix(in srgb,var(--bg) 84%,var(--tint))}
-.dt{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:600}
-.lb{position:relative;border-radius:10px;padding:10px;text-align:center;font-weight:800;letter-spacing:.5px;color:#fff;background:var(--tint);margin-bottom:10px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
-.mu{color:var(--mu);font-size:14px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
-.t{background:var(--card);border:1px solid var(--bd);border-radius:10px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;padding:0;color:var(--tx)}
-.t small{font-weight:400;color:var(--mu);font-size:11px}
-.t.on{border:2px solid var(--ok)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
-.sh{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
-.ph{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.ph img{width:96px;height:96px;object-fit:cover;border-radius:8px}
-.ph div{position:relative}.ph b{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px}
-.big{position:fixed;inset:0;background:#000;z-index:9;display:flex;align-items:center;justify-content:center}.big img{max-width:100%;max-height:100%}
-.sb{position:relative}.sb input{padding-right:44px}
-.x{position:absolute;right:6px;top:5px;width:34px;height:34px;padding:0;border-radius:50%;background:var(--bd);color:var(--tx)}
-.t.f1{background:#2b8a3e;border-color:#2b8a3e;color:#fff}.t.f2{background:#f76707;border-color:#f76707;color:#fff}.t.f3{background:#e03131;border-color:#e03131;color:#fff}
-.t.f1 small,.t.f2 small,.t.f3 small{color:#ffffffd9}
-.lg{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:13px;color:var(--mu)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.fd{margin-bottom:8px}.fd label{display:block;min-width:0;font-size:14px;color:var(--mu)}.fd input{margin:2px 0 0;min-width:0;min-height:46px;color:var(--tx)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type=date]{color-scheme:dark}}:root[data-theme="dark"] input[type=date]{color-scheme:dark}
+.lb{position:relative;border-radius:10px;padding:10px;text-align:center;font-weight:800;color:#fff;background:var(--tint);margin-bottom:10px}
+.lb.l2,.seg .on.l2{color:#1d1d1b}
+.tag{padding:4px 9px;margin:0;font-size:13px;flex:none}
+.card{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:9px;display:flex;gap:12px;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;text-align:left;font-weight:400;line-height:1.4}
+.card>div{flex:1}.card .no{flex:none}
+.bar{height:8px;border-radius:4px;background:var(--bd);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
+.th{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none;background:var(--bd)}
+.seg,.tabs{display:flex;gap:8px;margin:0 0 12px}.seg button,.tabs button{flex:1;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.tabs .on,.seg .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.seg{gap:0;margin:0;flex:none}.seg button{border-radius:0;flex:none;padding:0 16px}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}.seg .on.l2,.seg .on.l3{background:var(--tint);border-color:var(--tint)}
+.seg.full{display:flex;margin-bottom:12px}.seg.full button{flex:1}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}.hd h1{flex:1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ic{width:44px;height:44px;padding:0;flex:none;font-size:22px;line-height:1}
+.grid,.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.t{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:10px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;padding:0;color:var(--tx);gap:3px}
+.t small{font-weight:400;color:var(--mu);font-size:12px;line-height:1.2}
+.t.f1{background:#2b8a3e;border-color:#2b8a3e;color:#fff}.t.f2{background:#c94f00;border-color:#c94f00;color:#fff}.t.f3{background:#d02a2a;border-color:#d02a2a;color:#fff}.t.f1 small,.t.f2 small,.t.f3 small{color:#fff}
+.ds{display:flex;gap:4px}.ds i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}.ds i.y{background:currentColor}
+.al{position:absolute;top:-6px;right:-5px;width:20px;height:20px;border-radius:50%;background:#ffd43b;color:#1d1d1b;font-size:14px;line-height:20px;font-weight:800;border:2px solid var(--bg)}.al.v{background:#1d1d1b;color:#fff}
+.lg{display:flex;gap:8px 14px;flex-wrap:wrap;margin:14px 0 8px;font-size:14px;color:var(--mu)}.lg i.q{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--bd);box-sizing:border-box}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}#d .ov{z-index:12}
+.sh{background:var(--bg);width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ph div{position:relative}.ph img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+.ph button{position:absolute;top:2px;right:2px;background:#000a;border-radius:50%;width:30px;height:30px;min-height:0;padding:0}
+.big{position:fixed;inset:0;background:#000;z-index:20;display:flex;align-items:center;justify-content:center}.big img{max-width:100%;max-height:100%}
+.sb{position:relative}.sb input{padding-right:46px}.x{position:absolute;right:5px;top:5px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:var(--bd);color:var(--tx)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 6px;scrollbar-width:none}.chips button{flex:none;border-radius:22px;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:0 15px}.chips .on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .grid,.grid .t{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.t.hole{opacity:.3;border:2px dashed var(--tx)}
-.gh{position:fixed;left:0;top:0;margin:0;z-index:8;pointer-events:none;box-shadow:0 10px 24px #0007;outline:3px solid var(--tx);will-change:transform}
-</style></head><body><div id="app"></div><div id="m"></div>
+.t.hole{opacity:.3;border:2px dashed var(--tx)}.gh{position:fixed;left:0;top:0;margin:0;z-index:8;pointer-events:none;box-shadow:0 10px 24px #0007;outline:3px solid var(--tx)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;max-width:608px;margin:0 auto;background:#1d1d1b;color:#fff;border:1px solid #55554f;border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box}#toast span{flex:1}#toast button{background:none;color:#ffa94d}
+#ban{position:fixed;z-index:25;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:616px;margin:0 auto;box-shadow:0 8px 24px #0008}.ban{background:#c92a2a;color:#fff;border-radius:12px;padding:12px 14px}.ban button{background:#fff;color:#c92a2a;margin-top:8px;margin-right:8px}
+.rem{border:2px solid #f08c00}
+.cam{flex-direction:column;gap:12px}.cam video{max-width:100%;max-height:68%}.cam p{color:#fff;margin:0;padding:0 16px;text-align:center}.cam .row{width:100%;padding:0 12px;box-sizing:border-box}
+.vf{position:relative;max-height:62%;display:flex;justify-content:center}.vf video{max-height:100%}.vf::after{content:"";position:absolute;left:8%;right:8%;top:34%;height:32%;border:3px solid #ffd43b;border-radius:12px}
+</style></head><body>
+<div id="app"></div><div id="m"></div><div id="d"></div><div id="toast" role="status" hidden></div><div id="ban" class="ban" role="alert" hidden></div>
 <script>
-let S={aisles:[],pallets:[]},cur=null,lv=2,M=null,SP=null,q='',cf=false;
-const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,9);
-const gp=(a,p,l,s)=>S.pallets.find(x=>x.a==a&&x.p==p&&x.l==l&&(x.s||1)==s);
-const ga=id=>S.aisles.find(a=>a.id==id);
-const fd=e=>{const t=e&&(e.alta||e.t);return t?new Date(t).toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'2-digit'}):''};
-const nm=(a,p)=>(a&&a.names&&a.names[p])||p;
-// Orden en que se muestran los espacios (a.ord). Las tarimas siguen ligadas a su espacio, solo cambia el lugar de la casilla.
-function sps(a){const o=(a.ord||[]).slice(0,a.n);for(let i=1;o.length<a.n;i++)if(!o.includes(i))o.push(i);return o}
-function setNm(v){const a=ga(SP.a);v=v.trim();a.names=a.names||{};if(v&&v!=SP.p)a.names[SP.p]=v;else delete a.names[SP.p];save();const h=$('#ph');if(h)h.textContent='Espacio '+nm(a,SP.p)+' · Nivel '+SP.l;R()}
-const DB=new Promise(r=>{try{const o=indexedDB.open('bodega',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
-async function load(){const d=await DB;if(!d)return;return new Promise(r=>{try{const g=d.transaction('kv').objectStore('kv').get('s');g.onsuccess=()=>r(g.result);g.onerror=()=>r()}catch(e){r()}})}
-async function save(){const d=await DB;if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put(S,'s')}catch(e){}}
-function shrink(f){return new Promise(r=>{const fr=new FileReader();fr.onerror=()=>r(null);fr.onload=()=>{const raw=fr.result,i=new Image();i.onload=()=>{try{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))}catch(e){r(raw)}};i.onerror=()=>r(raw.length<1500000?raw:null);i.src=raw};fr.readAsDataURL(f)})}
-
-function R(){cur?aisle():home()}
-async function expo(){const m=$('#bk');try{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),fn='bodega-respaldo-'+new Date().toISOString().slice(0,10)+'.json';let d=null;try{d=window.claude&&await claude.use('downloads')}catch(e){}
- if(d){await d.save({filename:fn,data:b})}else{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
- m.textContent='Respaldo listo ('+S.pallets.length+' tarimas).'}catch(e){m.textContent='No se pudo exportar: '+(e.message||e.code||e)}}
-function impo(el){const f=el.files[0],m=$('#bk');if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.aisles)||!Array.isArray(d.pallets))throw new Error('Archivo no válido');S=d;save();home();$('#bk').textContent='Importado: '+d.aisles.length+' pasillos, '+d.pallets.length+' tarimas.'}catch(e){m.textContent='Error al importar: '+e.message}};fr.readAsText(f)}
-function tint(l){document.documentElement.className=l?'l'+l:''}
-const F0={a:'',l:'',d:'',w:'all',t:'',x:'',f1:'',f2:''};
-let tab='p',F={q:'',o:'m',...F0},fo=false;
-const DEPS=['PGC comestible','PGC no comestible','Variedades','Ropa','Electro'];
-const nav=()=>`<div class="tabs" style="margin-top:0"><button class="${tab=='p'?'on':''}" onclick="tab='p';home()">🏬 Pasillos</button><button class="${tab=='b'?'on':''}" onclick="tab='b';home()">🔎 Buscar</button></div>`;
-function home(){tint();if(tab=='b')return srch();
-  $('#app').innerHTML=nav()+`<h1>📦 Bodega · Pallets</h1>
-  <div id="list">${S.aisles.map(a=>{const n=S.pallets.filter(p=>p.a==a.id).length;return `<div class="card" onclick="chooseLv('${a.id}')"><div><b>${esc(a.name)}</b><div class="mu">${n} de ${a.n*6} tarimas ocupadas</div></div><span>›</span></div>`}).join('')||'<p class="mu">Aún no hay pasillos. Crea el primero abajo.</p>'}</div>
-  <h3>Nuevo pasillo</h3>
-  <div class="row"><input id="an" placeholder="Nombre (ej. Pasillo A)"><input id="ap" type="number" min="1" value="20" placeholder="Posiciones"></div>
-  <button onclick="addA()" style="width:100%">Agregar pasillo</button><h3 style="margin-top:22px">Respaldo de datos</h3><div class="row" style="margin-bottom:8px"><button class="g" onclick="expo()">⬇️ Exportar</button><label class="bt">⬆️ Importar<input type="file" accept=".json,application/json" hidden onchange="impo(this)"></label></div><p class="mu" id="bk">Importar reemplaza los datos de este dispositivo.</p>`}
-const al=p=>p.alta||p.t||0;
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,p2=n=>String(n).padStart(2,'0'),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
 const dd=(s,k)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+(k||0)).getTime()};
-// Rango de fechas activo: [desde, hasta) en milisegundos, o null si no hay filtro de fecha
-function dr(){const n=new Date(),{t,x}=F;let {f1,f2}=F;
-  if(t=='h')return[new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),1/0];
-  if(t=='w'||t=='m')return[Date.now()-(t=='w'?7:30)*864e5,1/0];
-  if(t=='r'){if(f1&&f2&&f1>f2)[f1,f2]=[f2,f1];return f1||f2?[f1?dd(f1):1,f2?dd(f2,1):1/0]:null}
-  if(!t||!x)return null;
-  return t=='b'?[1,dd(x)]:t=='s'?[dd(x,1),1/0]:[dd(x),dd(x,1)]}
-function dtx(){const f=s=>s.split('-').reverse().join('/'),{t,x}=F;let {f1,f2}=F;if(!dr())return'';
-  if(t=='r'){if(f1&&f2&&f1>f2)[f1,f2]=[f2,f1];return f1&&f2?`del ${f(f1)} al ${f(f2)}`:f1?'desde el '+f(f1):'hasta el '+f(f2)}
-  return{h:'hoy',w:'últimos 7 días',m:'últimos 30 días',b:'antes del '+f(x),s:'después del '+f(x),x:'el '+f(x)}[t]}
-const nf=()=>['a','l','d'].filter(k=>F[k]).length+(F.w!='all'?1:0)+(dr()?1:0);
-const fl=()=>`Filtros${nf()?' ('+nf()+')':''} ${fo?'▴':'▾'}`;
-function sd(k,v){F[k]=v;$('#fb').textContent=fl();rs()}
+const days=t=>Math.round((dd(iso(Date.now()))-dd(iso(t)))/DAY); // días de calendario desde t
+const uid=()=>Math.random().toString(36).slice(2,9);
+let S={aisles:[],pallets:[],cat:{}};
+/* ===== Guardado: misma base de datos de las versiones anteriores ===== */
+const DB=new Promise(r=>{try{const o=indexedDB.open('bodega',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
+let RO=false; // true si no se pudieron leer los datos: no se guarda nada encima
+async function load(){const d=await DB;if(!d)throw 0;return new Promise((r,x)=>{const g=d.transaction('kv').objectStore('kv').get('s');g.onsuccess=()=>r(g.result);g.onerror=x})}
+async function save(){if(RO)return ban('read');const d=await DB;if(!d)return ban('save');try{const t=d.transaction('kv','readwrite');t.oncomplete=()=>ban();t.onabort=()=>ban('save');t.objectStore('kv').put(S,'s')}catch(e){ban('save')}}
+function ban(k){const b=$('#ban');b.hidden=!k;if(k=='save')b.innerHTML='<b>No se pudo guardar el último cambio.</b><br>Puede que la memoria del celular esté llena. No cierres la app: exporta tu respaldo y luego libera espacio.<br><button onclick="expo()">Exportar ahora</button><button onclick="ban()">Cerrar</button>';
+ if(k=='read')b.innerHTML='<b>No se pudieron leer tus datos.</b><br>Cierra la app y vuelve a abrirla. Para no dañarlos, por ahora no se guarda nada.'}
+// Completa lo que les falta a los datos de versiones anteriores
+function norm(d){d.cat=d.cat||{};d.aisles.forEach(a=>a.names=a.names||{});d.pallets.forEach(p=>{p.s=p.s||1;p.ph=p.ph||[];for(const k of['sku','qty','dep','notes','cad','code'])if(p[k]==null)p[k]=''});return d}
+/* ===== Avisos y ventanas ===== */
+let TT=null,UN=null;
+function toast(m,un){clearTimeout(TT);UN=un||null;const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${un?'<button onclick="undo()">Deshacer</button>':''}`;t.hidden=false;TT=setTimeout(()=>{t.hidden=true;UN=null},un?7000:4000)}
+const snap=()=>({aisles:S.aisles.map(a=>({...a,names:{...a.names},ord:a.ord&&[...a.ord]})),pallets:S.pallets.map(p=>({...p})),cat:{...S.cat}});
+function undo(){if(!UN)return;Object.assign(S,UN);UN=null;$('#toast').hidden=true;M=MV=SP=null;mod();closeD();save();R();thumbs()}
+const did=toast;
+const dlg=(h,l)=>{$('#d').innerHTML=`<div class="ov" onclick="if(event.target==this)closeD()"><div class="sh ${l||''}">${h}</div></div>`},closeD=()=>{$('#d').innerHTML=''};
+/* ===== Utilidades ===== */
+let cur=null,lv=2,M=null,SP=null,MV=null,cf=false,tab='p',vw='t',LV={n:1,l:''};
+const FB={a:'',l:'',d:'',w:'all',t:'',x:'',f1:'',f2:'',c:''};let F={q:'',o:'m',...FB};
+function F0s(){F={q:'',o:'m',...FB};vw='t'}
+function toSrch(){cur=null;tab='b';home();scrollTo(0,0)}
+const gp=(a,p,l,s)=>S.pallets.find(x=>x.a==a&&x.p==p&&x.l==l&&x.s==s),ga=id=>S.aisles.find(a=>a.id==id),nm=(a,p)=>(a&&a.names&&a.names[p])||p,al=p=>p.alta||p.t||0;
+const at=(a,p,l)=>S.pallets.filter(x=>x.a==a&&x.p==p&&x.l==l);
+const fd=t=>t?new Date(t).toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'2-digit'}):'';
+const ago=t=>{const n=days(t);return n<=0?'hoy':n==1?'ayer':'hace '+n+' días'};
+const altaT=p=>'Alta '+fd(al(p))+' · <b>'+ago(al(p))+'</b>';
+const left=c=>-days(dd(c)),soon=p=>p.cad?(left(p.cad)<0?2:left(p.cad)<=30?1:0):0;
+const cadT=c=>{const n=left(c),s=n<0?'Caducó '+(n==-1?'ayer':'hace '+-n+' días'):n==0?'Caduca hoy':n==1?'Caduca mañana':n<=30?'Caduca en '+n+' días':'Caduca '+fd(dd(c));return `<div class="${n<0?'bad':n<=30?'warn':'mu'}" style="font-size:14px">${s}</div>`};
+const DEPS=['PGC comestible','PGC no comestible','Variedades','Ropa','Electro'];
 const op=(arr,sel)=>arr.map(x=>`<option value="${esc(x[0])}" ${x[0]==sel?'selected':''}>${esc(x[1])}</option>`).join('');
-function sf(k,v){F[k]=v;srch()}
-function sx(){const x=$('#qx');if(x)x.style.display=F.q?'':'none'}
-function srch(){
-  const dt=(k,l)=>`<label>${l}<input type="date" value="${F[k]}" onchange="sd('${k}',this.value)"></label>`;
-  const pn=`<div class="card" style="display:block"><div class="mu">Fecha de alta</div><select onchange="sf('t',this.value)">${op([['','Cualquiera'],['r','Desde – hasta'],['b','Antes de'],['s','Después de'],['x','Un día exacto'],['h','Hoy'],['w','Últimos 7 días'],['m','Últimos 30 días']],F.t)}</select>
-  ${F.t=='r'?`<div class="row fd">${dt('f1','Desde')}${dt('f2','Hasta')}</div>`:'bsx'.includes(F.t||'-')?`<div class="fd">${dt('x',{b:'Antes del día',s:'Después del día',x:'Día'}[F.t])}</div>`:''}
-  <div class="mu">Pasillo</div><select onchange="sf('a',this.value)">${op([['','Todos'],...S.aisles.map(a=>[a.id,a.name])],F.a)}</select>
-  <div class="mu">Nivel</div><select onchange="sf('l',this.value)">${op([['','Todos'],[2,'Nivel 2'],[3,'Nivel 3']],F.l)}</select>
-  <div class="mu">Departamento</div><select onchange="sf('d',this.value)">${op([['','Todos'],...DEPS.map(d=>[d,d])],F.d)}</select>
-  <div class="mu">Buscar el texto en</div><select onchange="sf('w',this.value)">${op([['all','Todo'],['p','Producto'],['n','Descripción / notas'],['e','Nombre del espacio']],F.w)}</select>
-  <button class="g" style="width:100%;margin-top:4px" onclick="Object.assign(F,F0);srch()">Limpiar filtros</button></div>`;
-  $('#app').innerHTML=nav()+`<div class="sb"><input id="q" placeholder="Buscar producto, nota, espacio…" value="${esc(F.q)}" oninput="F.q=this.value;sx();rs()"><button id="qx" class="x" style="${F.q?'':'display:none'}" onclick="F.q='';$('#q').value='';sx();rs();$('#q').focus()">✕</button></div>
-  <div class="mu">Ordenar por</div><select onchange="F.o=this.value;rs()">${op([['m','Últimos cambios'],['v','Fecha de alta: más viejas primero'],['n','Fecha de alta: más nuevas primero']],F.o)}</select>
-  <button id="fb" class="g" style="width:100%;margin-bottom:8px" onclick="fo=!fo;srch()">${fl()}</button>${fo?pn:''}<div id="res"></div>`;rs()}
-function mt(p,D){const a=ga(p.a);if(!a)return false;
-  if(F.a&&p.a!=F.a)return false;if(F.l&&p.l!=F.l)return false;if(F.d&&p.dep!=F.d)return false;
-  if(D&&(al(p)<D[0]||al(p)>=D[1]))return false;
-  const q=F.q.trim().toLowerCase();if(!q)return true;
-  const hay=(F.w=='p'?p.sku:F.w=='n'?p.notes:F.w=='e'?nm(a,p.p):[p.sku,p.notes,nm(a,p.p),a.name,p.dep].join(' '))||'';
-  return q.split(/\s+/).every(w=>hay.toLowerCase().includes(w))}
-function gor(a,p,l,s){go(a,l);SP={a,p,l};openP(a,p,l,s)}
-function rs(){const r=$('#res');if(!r)return;const crit=F.q.trim()||nf(),D=dr(),x=F.o!='m',so={m:(x,y)=>(y.t||y.alta||0)-(x.t||x.alta||0),v:(x,y)=>(al(x)||1/0)-(al(y)||1/0)||0,n:(x,y)=>al(y)-al(x)}[F.o];
-  let L=S.pallets.filter(p=>mt(p,D)).sort(so);const tot=L.length;if(!crit&&!x)L=L.slice(0,30);
-  r.innerHTML=`<p class="mu">${crit?tot+' resultado'+(tot==1?'':'s')+(D?' · Alta '+dtx():''):x?'Todas las tarimas ('+tot+')':'Más recientes · escribe o usa filtros para buscar'}</p>`+(L.map(p=>{const a=ga(p.a);return `<div class="card" onclick="gor('${p.a}',${p.p},${p.l},${p.s||1})"><div><b>${esc(p.sku||p.dep||'(sin producto)')}</b><div class="mu">${esc(a.name)} · Espacio ${esc(nm(a,p.p))} · Tarima ${p.s||1}</div>${p.notes?'<div class="mu">'+esc(p.notes.slice(0,60))+'</div>':''}<div class="mu">${p.dep?esc(p.dep)+' · ':''}Alta ${fd(p)}${p.ph&&p.ph.length?' · 📷'+p.ph.length:''}</div></div><span class="lb l${p.l}" style="padding:4px 9px;margin:0;font-size:12px">NIVEL ${p.l}</span></div>`}).join('')||'<p class="mu">Sin resultados.</p>')}
-function addA(){const n=$('#an').value.trim(),p=Math.max(1,parseInt($('#ap').value)||20);if(!n)return;S.aisles.push({id:uid(),name:n,n:p});save();home()}
-function chooseLv(id){cur=id;cf=false;tint();const a=ga(id);$('#app').innerHTML=`<div class="row" style="align-items:center"><button class="g" style="flex:0" onclick="home()">${tab=='b'?'‹ Buscar':'‹ Pasillos'}</button><h1 style="margin:0;flex:2">${esc(a.name)}</h1></div><p class="mu">¿En qué nivel vas a trabajar?</p>${[2,3].map(l=>{const n=S.pallets.filter(p=>p.a==id&&p.l==l).length;return `<button class="lb l${l}" style="width:100%;border:0;font-size:22px;padding:28px 10px;margin-bottom:14px" onclick="go('${id}',${l})">NIVEL ${l}<div style="font-size:14px;font-weight:500">${n} de ${a.n*3} tarimas ocupadas</div></button>`}).join('')}`}
-function go(id,l){cur=id;if(l)lv=l;cf=false;aisle()}
+const dots=c=>`<span class="ds" aria-label="${c} de 3 ocupadas">${[0,1,2].map(i=>`<i class="${i<c?'y':''}"></i>`).join('')}</span>`;
+function sps(a){const o=(a.ord||[]).slice(0,a.n);for(let i=1;o.length<a.n;i++)if(!o.includes(i))o.push(i);return o}
+function tint(l){document.documentElement.className=l?'l'+l:''}
+function R(){cur?aisle():home()}
+const seg=(a,v,f,full)=>`<div class="seg ${full?'full':''}">${a.map(x=>`<button class="${x[0]===v?'on':''} ${x[2]||''}" onclick="${f(x[0])}">${x[1]}</button>`).join('')}</div>`;
+/* ===== Pasillos ===== */
+const nav=()=>`<div class="tabs"><button class="${tab=='p'?'on':''}" onclick="tab='p';home()">🏬 Pasillos</button><button class="${tab=='b'?'on':''}" onclick="tab='b';home()">🔎 Buscar</button></div>`;
+function home(){cur=null;tint();if(tab=='b')return srch();const bd=S.bk?days(S.bk):99;
+ $('#app').innerHTML=nav()+`<h1>📦 Bodega · Pallets</h1>
+ ${S.pallets.length&&bd>=7?`<div class="card rem"><div><b>${S.bk?'Llevas '+bd+' días sin respaldar':'Haz tu primer respaldo'}</b><div class="mu">Si se pierde el celular, se pierden los datos.</div></div><button class="no" onclick="expo()">Respaldar</button></div>`:''}
+ ${S.aisles.map(a=>{const n=S.pallets.filter(p=>p.a==a.id).length,k=Math.round(n/(a.n*6)*100),v=S.pallets.filter(p=>p.a==a.id&&soon(p)).length;return `<button class="card" onclick="chooseLv('${a.id}')"><div><b>${esc(a.name)}</b><span class="mu" style="float:right">${k}% lleno</span><div class="mu">${n} de ${a.n*6} tarimas ocupadas${v?` · <span class="warn">${v} por caducar</span>`:''}</div><div class="bar"><i style="width:${n?Math.max(k,2):0}%;background:${k<60?'#2b8a3e':k<90?'#f08c00':'#e03131'}"></i></div></div><span class="no">›</span></button>`}).join('')||'<p class="mu">Aún no hay pasillos. Crea el primero abajo.</p>'}
+ <h3>Nuevo pasillo</h3><div class="row"><input id="an" aria-label="Nombre del pasillo" placeholder="Nombre (ej. Pasillo D)"><input id="ap" aria-label="Espacios" type="number" min="1" value="20"></div><button class="w" onclick="addA()">Agregar pasillo</button>
+ <h3>Respaldo de datos</h3><div class="row"><button class="g" onclick="expo()">⬇️ Exportar</button><label class="bt">⬆️ Importar<input type="file" accept=".json,application/json" hidden onchange="impo(this)"></label></div><p class="mu">${S.bk?'Último respaldo: '+fd(S.bk)+' ('+ago(S.bk)+').':'Todavía no hay respaldos desde esta versión.'}<br>Versión 4</p>`}
+function addA(){const n=$('#an').value.trim(),p=Math.max(1,parseInt($('#ap').value)||20);if(!n)return;S.aisles.push({id:uid(),name:n,n:p,names:{}});save();home()}
+async function expo(){const old=S.bk;try{S.bk=Date.now();const b=new Blob([JSON.stringify(S)],{type:'application/json'}),fn='bodega-respaldo-'+iso(Date.now())+'.json';let d=null;try{d=window.claude&&await claude.use('downloads')}catch(e){}
+ if(d)await d.save({filename:fn,data:b});else{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+ save();if(!cur&&tab=='p')home();toast('Respaldo listo: '+S.pallets.length+' tarimas')}catch(e){S.bk=old;toast('No se pudo exportar: '+(e.message||e))}}
+let IM=null;
+function impo(el){const f=el.files[0];el.value='';if(!f)return;const fr=new FileReader();fr.onerror=()=>toast('No se pudo leer el archivo.');fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!Array.isArray(d.aisles)||!Array.isArray(d.pallets))throw 0;IM=norm(d)}catch(e){return toast('Ese archivo no es un respaldo de esta app.')}
+ if(!S.aisles.length&&!S.pallets.length)return impOk();
+ dlg(`<h2>¿Reemplazar tus datos?</h2><p>Ahora tienes <b>${S.aisles.length} pasillos y ${S.pallets.length} tarimas</b>. El archivo trae <b>${IM.aisles.length} pasillos y ${IM.pallets.length} tarimas</b>.</p><p class="mu">Lo que tienes ahora se borra. Conviene exportarlo antes.</p><button class="w" onclick="expo()">Exportar lo de ahora</button><button class="d w" onclick="impOk()">Reemplazar todo</button><button class="g w" onclick="closeD()">Cancelar</button>`)};fr.readAsText(f)}
+function impOk(){const b=snap(),had=S.pallets.length||S.aisles.length;S={...IM,bk:Date.now()};IM=null;closeD();save();tab='p';home();thumbs();toast('Importado: '+S.aisles.length+' pasillos, '+S.pallets.length+' tarimas',had?b:null)}
+function chooseLv(id){cur=id;tint();const a=ga(id);$('#app').innerHTML=`<div class="hd"><button class="g ic" aria-label="Regresar" onclick="home()">‹</button><h1>${esc(a.name)}</h1></div><p class="mu">¿En qué nivel vas a trabajar?</p>${[2,3].map(l=>{const n=S.pallets.filter(p=>p.a==id&&p.l==l).length;return `<button class="lb l${l}" style="width:100%;font-size:22px;padding:28px 10px;margin-bottom:14px" onclick="go('${id}',${l})">NIVEL ${l}<div style="font-size:15px;font-weight:500">${n} de ${a.n*3} tarimas ocupadas</div></button>`}).join('')}`}
+function go(id,l){if(!ga(id))id=(S.aisles[0]||{}).id;if(!id)return home();cur=id;if(l)lv=l;cf=false;aisle()}
+const tile=(a,p,l,cls)=>{const L=at(a.id,p,l),c=L.length,w=Math.max(0,...L.map(soon));return `<button class="t f${c}" data-p="${p}" onclick="openPos('${a.id}',${p},${l})">${esc(nm(a,p))}${dots(c)}${w?`<span class="al ${w>1?'v':''}" aria-label="${w>1?'caducada':'por caducar'}">!</span>`:''}</button>`};
+const sett=()=>{const a=ga(cur);return `<label class="f">Nombre<input value="${esc(a.name)}" onchange="ga(cur).name=this.value;save();aisle()"></label><label class="f">Número de espacios (cada uno con 3 tarimas)<input type="number" min="1" value="${a.n}" onchange="ga(cur).n=Math.max(1,+this.value||1);save();aisle()"></label><button class="d w" id="del" onclick="delA()">Eliminar pasillo</button>`};
+function setS(){cf=false;dlg(`<h2 style="margin-bottom:12px">Ajustes del pasillo</h2>${sett()}<button class="g w" onclick="closeD()">Listo</button>`)}
 function aisle(){const a=ga(cur);if(!a)return home();tint(lv);
-  $('#app').innerHTML=`<div class="row" style="align-items:center"><button class="g" style="flex:0" onclick="home()">${tab=='b'?'‹ Buscar':'‹ Pasillos'}</button><h1 style="margin:0;flex:2">${esc(a.name)}</h1></div>
-  <div class="lb l${lv}">NIVEL ${lv}</div><div class="tabs">${[2,3].map(l=>`<button class="${l==lv?'on':''}" onclick="lv=${l};aisle()">Nivel ${l}</button>`).join('')}</div>
-  <div class="grid">${sps(a).map(p=>{const c=S.pallets.filter(x=>x.a==a.id&&x.p==p&&x.l==lv).length;return `<button class="t f${c}" data-p="${p}" onclick="openPos('${a.id}',${p},${lv})">${esc(nm(a,p))}<small>${c>2?'lleno':(3-c)+(c==2?' libre':' libres')}</small></button>`}).join('')}</div>
-  <div class="lg"><span><i style="background:#2b8a3e"></i>2 libres</span><span><i style="background:#f76707"></i>1 libre</span><span><i style="background:#e03131"></i>Lleno</span></div>
-  <p class="mu">✋ Deja presionada una casilla y arrástrala para cambiarla de lugar.</p>
-  <h3>Ajustes del pasillo</h3>
-  <div class="mu">Nombre</div><input value="${esc(a.name)}" onchange="ga(cur).name=this.value;save();aisle()">
-  <div class="mu">Número de espacios (cada uno con 3 tarimas)</div><input type="number" min="1" value="${a.n}" onchange="ga(cur).n=Math.max(1,+this.value||1);save();aisle()">
-  <button class="d" onclick="delA()">${cf?'Toca otra vez para borrar pasillo y sus pallets':'Eliminar pasillo'}</button>`}
-// Arrastrar casillas: dejar presionado, mover, soltar
-let LP=null,DG=null,NC=0;
-const lpOff=()=>{if(LP){clearTimeout(LP.h);LP=null}};
+ $('#app').innerHTML=`<div class="hd"><button class="g ic" aria-label="Regresar" onclick="home()">‹</button><h1>${esc(a.name)}</h1>${seg([[2,'N2','l2'],[3,'N3','l3']],lv,v=>`lv=${v};aisle()`)}<button class="g ic" aria-label="Ajustes del pasillo" onclick="setS()">⚙</button></div>
+ <div class="grid">${sps(a).map(p=>tile(a,p,lv)).join('')}</div>
+ <div class="lg"><span><i class="q" style="background:var(--card)"></i>Vacío</span><span><i class="q" style="background:#2b8a3e"></i>2 libres</span><span><i class="q" style="background:#c94f00"></i>1 libre</span><span><i class="q" style="background:#d02a2a"></i>Lleno</span><span><b>!</b> caduca en 30 días o menos, o ya caducó</span></div>
+ <p class="mu">✋ Deja presionada una casilla y arrástrala para cambiarla de lugar.</p>`}
+function delA(){if(!cf){cf=true;$('#del').textContent='Toca otra vez para borrar pasillo y tarimas';return}cf=false;const b=snap(),n=ga(cur).name;S.pallets=S.pallets.filter(p=>p.a!=cur);S.aisles=S.aisles.filter(a=>a.id!=cur);save();closeD();home();did(n+' eliminado',b)}
+/* ===== Arrastrar casillas ===== */
+let LP=null,DG=null,NC=0;const lpOff=()=>{if(LP){clearTimeout(LP.h);LP=null}};
 function dgStart(){const {t,x,y,id}=LP;LP=null;if(!t.isConnected)return;const g=t.parentNode,gr=g.getBoundingClientRect(),ids=sps(ga(cur)),el={};[...g.children].forEach(b=>el[b.dataset.p]=b);
-  const sl=ids.map(p=>{const b=el[p].getBoundingClientRect();return{x:b.left-gr.left,y:b.top-gr.top,w:b.width,h:b.height}}),b=t.getBoundingClientRect(),gh=t.cloneNode(true);
-  gh.classList.add('gh');gh.removeAttribute('onclick');gh.style.width=b.width+'px';gh.style.height=b.height+'px';document.body.appendChild(gh);t.classList.add('hole');
-  DG={g,t,id,gh,el,sl,ids,ini:ids.join(),old:[...ids],p:+t.dataset.p,x,y,ox:x-b.left,oy:y-b.top};try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}dgMove();requestAnimationFrame(dgScroll)}
+ const sl=ids.map(p=>{const b=el[p].getBoundingClientRect();return{x:b.left-gr.left,y:b.top-gr.top,w:b.width,h:b.height}}),b=t.getBoundingClientRect(),gh=t.cloneNode(true);
+ gh.classList.add('gh');gh.removeAttribute('onclick');gh.style.width=b.width+'px';gh.style.height=b.height+'px';document.body.appendChild(gh);t.classList.add('hole');
+ DG={g,t,id,gh,el,sl,ids,ini:ids.join(),old:[...ids],p:+t.dataset.p,x,y,ox:x-b.left,oy:y-b.top};try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}dgMove();requestAnimationFrame(dgScroll)}
 function dgOrder(ids){const prev=DG.ids;DG.ids=ids;ids.forEach((p,k)=>{const b=DG.el[p],f=DG.sl[prev.indexOf(p)],to=DG.sl[k];b.style.order=k;if(p!=DG.p&&f!==to&&b.animate)b.animate([{transform:`translate(${f.x-to.x}px,${f.y-to.y}px)`},{transform:'none'}],{duration:150,easing:'ease-out'})})}
-function dgMove(){const d=DG,gr=d.g.getBoundingClientRect(),x=d.x-gr.left,y=d.y-gr.top;d.gh.style.transform=`translate(${d.x-d.ox}px,${d.y-d.oy}px) scale(1.12)`;
-  let k=0,m=1/0;d.sl.forEach((s,i)=>{const q=Math.hypot(s.x+s.w/2-x,s.y+s.h/2-y);if(q<m){m=q;k=i}});
-  if(d.ids[k]!=d.p){const o=d.ids.filter(p=>p!=d.p);o.splice(k,0,d.p);dgOrder(o)}}
+function dgMove(){const d=DG,gr=d.g.getBoundingClientRect(),x=d.x-gr.left,y=d.y-gr.top;d.gh.style.transform=`translate(${d.x-d.ox}px,${d.y-d.oy}px) scale(1.12)`;let k=0,m=1/0;d.sl.forEach((s,i)=>{const q=Math.hypot(s.x+s.w/2-x,s.y+s.h/2-y);if(q<m){m=q;k=i}});if(d.ids[k]!=d.p){const o=d.ids.filter(p=>p!=d.p);o.splice(k,0,d.p);dgOrder(o)}}
 function dgScroll(){if(!DG)return;const E=80,h=innerHeight,v=DG.y<E?DG.y-E:DG.y>h-E?DG.y-h+E:0;if(v){const y=scrollY;scrollBy(0,Math.max(-14,Math.min(14,v/5)));if(scrollY!=y)dgMove()}requestAnimationFrame(dgScroll)}
-function dgEnd(ok){const d=DG;if(!d)return;if(!ok)dgOrder(d.old);d.gh.remove();d.t.classList.remove('hole');DG=null;NC=Date.now()+350;if(ok&&d.ids.join()!=d.ini){ga(cur).ord=d.ids;save()}}
+function dgEnd(ok){const d=DG;if(!d)return;if(!ok)dgOrder(d.old);d.gh.remove();d.t.classList.remove('hole');DG=null;NC=Date.now()+350;if(ok&&d.ids.join()!=d.ini){const b=snap();ga(cur).ord=d.ids;save();did('Espacio '+nm(ga(cur),d.p)+' cambió de lugar',b)}}
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.grid .t');if(!t||!e.isPrimary||e.button||DG)return;lpOff();LP={t,x:e.clientX,y:e.clientY,id:e.pointerId,h:setTimeout(dgStart,350)}});
 document.addEventListener('pointermove',e=>{if(LP&&e.pointerId==LP.id&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>10)lpOff();if(DG&&e.pointerId==DG.id){DG.x=e.clientX;DG.y=e.clientY;dgMove()}});
 document.addEventListener('pointerup',e=>{lpOff();if(DG&&e.pointerId==DG.id)dgEnd(true)});
@@ -150,45 +145,91 @@ document.addEventListener('pointercancel',e=>{lpOff();if(DG&&e.pointerId==DG.id)
 document.addEventListener('touchmove',e=>{if(DG&&e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.grid'))e.preventDefault()});
 document.addEventListener('click',e=>{if(Date.now()<NC){NC=0;e.stopPropagation();e.preventDefault()}},true);
-function delA(){if(!cf){cf=true;return aisle()}S.pallets=S.pallets.filter(p=>p.a!=cur);S.aisles=S.aisles.filter(a=>a.id!=cur);save();home()}
-function openPos(a,p,l){SP={a,p,l};pick()}
-function pick(){const t=[1,2,3].map(n=>{const e=gp(SP.a,SP.p,SP.l,n);return `<button class="t" style="height:auto;padding:14px;flex-direction:row;justify-content:space-between;width:100%;margin-bottom:8px;${e?'border:2px solid var(--ok)':''}" onclick="openP('${SP.a}',${SP.p},${SP.l},${n})"><span>Tarima ${n}</span><small>${e?esc(e.sku||e.dep||'ocupada')+(e.ph.length?' 📷'+e.ph.length:'')+' · '+fd(e):'vacía'}</small></button>`}).join('');$('#m').innerHTML=`<div class="ov" onclick="if(event.target==this){SP=null;mod()}"><div class="sh l${SP.l}"><div class="lb l${SP.l}">NIVEL ${SP.l}</div><h2 id="ph" style="margin:0 0 4px">Espacio ${esc(nm(ga(SP.a),SP.p))} · Nivel ${SP.l}</h2><div class="mu" style="margin-bottom:10px">${esc(ga(SP.a).name)}</div><div class="mu">Nombre del espacio (ej. 3014)</div><input value="${esc(nm(ga(SP.a),SP.p))}" onchange="setNm(this.value)"><div class="mu" style="margin-bottom:6px">Elige la tarima:</div>${t}<button class="g" style="width:100%" onclick="SP=null;mod()">Cerrar</button></div></div>`}
-function openP(a,p,l,n){const e=gp(a,p,l,n);M={a,p,l,s:n,alta:e?(e.alta||e.t):0,sku:e?e.sku:'',qty:e?e.qty:'',dep:e?(e.dep||''):'',notes:e?e.notes:'',ph:e?[...e.ph]:[],ex:!!e};mod()}
+/* ===== Buscar ===== */
+function dr(){const n=new Date(),{t,x}=F;let {f1,f2}=F;if(t=='h')return[dd(iso(n)),1/0];if(t=='w'||t=='m')return[Date.now()-(t=='w'?7:30)*DAY,1/0];
+ if(t=='r'){if(f1&&f2&&f1>f2)[f1,f2]=[f2,f1];return f1||f2?[f1?dd(f1):1,f2?dd(f2,1):1/0]:null}if(!t||!x)return null;return t=='b'?[1,dd(x)]:t=='s'?[dd(x,1),1/0]:[dd(x),dd(x,1)]}
+function dtx(){const f=s=>s.split('-').reverse().join('/'),{t,x}=F;let {f1,f2}=F;if(t=='r'){if(f1&&f2&&f1>f2)[f1,f2]=[f2,f1];return f1&&f2?`del ${f(f1)} al ${f(f2)}`:f1?'desde el '+f(f1):'hasta el '+f(f2)}
+ return{h:'hoy',w:'últimos 7 días',m:'últimos 30 días',b:'antes del '+f(x),s:'después del '+f(x),x:'el '+f(x)}[t]}
+const nf=()=>['a','l','d'].filter(k=>F[k]).length+(F.w!='all'?1:0)+(dr()?1:0)+(F.c?1:0);
+function hits(){const D=dr(),q=F.q.trim().toLowerCase().split(/\s+/).filter(Boolean),c=F.c;
+ const cd=p=>p.cad?dd(p.cad):1/0,so={m:(x,y)=>(y.t||0)-(x.t||0),v:(x,y)=>al(x)-al(y),n:(x,y)=>al(y)-al(x),c:(x,y)=>cd(x)==cd(y)?0:cd(x)-cd(y)}[F.o];
+ return S.pallets.filter(p=>{const a=ga(p.a);if(!a||F.a&&p.a!=F.a||F.l&&p.l!=F.l||F.d&&p.dep!=F.d||D&&(al(p)<D[0]||al(p)>=D[1])||c=='p'&&!soon(p)||c=='v'&&soon(p)<2)return false;
+  const h=String((F.w=='p'?p.sku:F.w=='n'?p.notes:F.w=='e'?nm(a,p.p):[p.sku,p.notes,nm(a,p.p),a.name,p.dep,p.code].join(' '))||'').toLowerCase();return q.every(w=>h.includes(w))}).sort(so)}
+const sorts=()=>[['m','Últimos cambios'],['v','Fecha de alta: más viejas primero'],['n','Fecha de alta: más nuevas primero'],['c','Caducidad: la más próxima primero']];
+const dtf=(k,l)=>`<label class="f">${l}<input type="date" value="${F[k]}" onchange="F.${k}=this.value;fup(1)"></label>`;
+const pn=()=>`<label class="f">Caducidad<select onchange="sf('c',this.value)">${op([['','Todas'],['p','Caduca en 30 días o ya caducó'],['v','Ya caducó']],F.c)}</select></label>
+ <label class="f">Fecha de alta<select onchange="sf('t',this.value)">${op([['','Cualquiera'],['r','Desde – hasta'],['b','Antes de'],['s','Después de'],['x','Un día exacto'],['h','Hoy'],['w','Últimos 7 días'],['m','Últimos 30 días']],F.t)}</select></label>
+ ${F.t=='r'?`<div class="row">${dtf('f1','Desde')}${dtf('f2','Hasta')}</div>`:'bsx'.includes(F.t||'-')?dtf('x',{b:'Antes del día',s:'Después del día',x:'Día'}[F.t]):''}
+ <div class="row"><label class="f">Pasillo<select onchange="sf('a',this.value)">${op([['','Todos'],...S.aisles.map(a=>[a.id,a.name])],F.a)}</select></label><label class="f">Nivel<select onchange="sf('l',this.value)">${op([['','Todos'],[2,'Nivel 2'],[3,'Nivel 3']],F.l)}</select></label></div>
+ <label class="f">Departamento<select onchange="sf('d',this.value)">${op([['','Todos'],...DEPS.map(d=>[d,d])],F.d)}</select></label>
+ <label class="f">Buscar el texto en<select onchange="sf('w',this.value)">${op([['all','Todo'],['p','Producto'],['n','Descripción / notas'],['e','Nombre del espacio']],F.w)}</select></label>`;
+function sf(k,v){F[k]=v;fup()}
+function fup(soft){if(soft)$('#fs').textContent=verN();else fsheet();chips();rs()}
+const verN=()=>{const n=hits().length;return 'Ver '+n+' tarima'+(n==1?'':'s')};
+function fsheet(){dlg(`<h2 style="margin-bottom:12px">Filtros</h2><label class="f">Ordenar por<select onchange="sf('o',this.value)">${op(sorts(),F.o)}</select></label>${pn()}<div class="row"><button class="g" onclick="Object.assign(F,FB);fup()">Limpiar</button><button id="fs" onclick="closeD()">${verN()}</button></div>`)}
+function chips(){const c=$('#ch');if(!c)return;const T=(on,l,f)=>`<button class="${on?'on':''}" aria-pressed="${!!on}" onclick="${f};chips();rs()">${l}</button>`;
+ c.innerHTML=`<button class="${nf()?'on':''}" onclick="fsheet()">Filtros${nf()?' ('+nf()+')':''}</button>`+T(F.o=='v','Más viejas',"F.o=F.o=='v'?'m':'v'")+T(F.c=='p','Caduca pronto',"F.c=F.c=='p'?'':'p';F.o=F.c?'c':'m'")+T(F.t=='h','Hoy',"F.t=F.t=='h'?'':'h'")+T(F.t=='w','7 días',"F.t=F.t=='w'?'':'w'")+T(F.t=='m','30 días',"F.t=F.t=='m'?'':'m'")}
+function srch(){const top=nav()+seg([['t','Tarimas'],['l','Espacios libres']],vw,v=>`vw='${v}';srch()`,1);if(vw=='l')return libres(top);
+ $('#app').innerHTML=top+`<div class="sb"><input id="q" aria-label="Buscar" placeholder="Buscar producto, nota, espacio…" value="${esc(F.q)}" oninput="F.q=this.value;$('#qx').hidden=!F.q;rs()"><button id="qx" class="x" aria-label="Borrar" ${F.q?'':'hidden'} onclick="F.q='';$('#q').value='';this.hidden=true;rs();$('#q').focus()">✕</button></div>
+ <div class="chips" id="ch"></div><div id="res"></div>`;chips();rs()}
+const noPh='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><path d="M28 14l13 7v14l-13 7-13-7V21zM15 21l13 7 13-7M28 28v14" fill="none" stroke="#8a8a83" stroke-width="2.5" stroke-linejoin="round"/></svg>');
+function rs(){const r=$('#res');if(!r)return;let L=hits();const crit=F.q.trim()||nf(),tot=L.length;if(!crit&&F.o=='m')L=L.slice(0,30);
+ r.innerHTML=`<p class="mu">${crit?tot+' resultado'+(tot==1?'':'s')+(dr()?' · Alta '+dtx():''):F.o!='m'?'Todas las tarimas ('+tot+')':'Más recientes'}</p>`+(L.map(p=>{const a=ga(p.a);return `<button class="card" onclick="go('${p.a}',${p.l});SP={a:'${p.a}',p:${p.p},l:${p.l}};openP('${p.a}',${p.p},${p.l},${p.s})"><img class="th no" alt="" src="${esc(p.th||noPh)}"><div><b>${esc(p.sku||p.dep||'(sin producto)')}</b><div class="mu">${esc(a.name)} · ${esc(nm(a,p.p))} · Tarima ${p.s}${p.qty?' · <span style="white-space:nowrap">'+esc(p.qty)+' cajas</span>':''}</div>${p.notes?'<div class="mu">'+esc(p.notes.slice(0,60))+'</div>':''}<div class="mu">${altaT(p)}</div>${p.cad?cadT(p.cad):''}</div><span class="lb tag no l${p.l}">N${p.l}</span></button>`}).join('')||'<p class="mu">Sin resultados.</p>')}
+function libres(top){const G=S.aisles.flatMap(a=>[2,3].filter(l=>!LV.l||l==LV.l).map(l=>({a,l,L:sps(a).filter(p=>3-at(a.id,p,l).length>=LV.n)}))).filter(g=>g.L.length);
+ $('#app').innerHTML=top+`<p class="mu" style="margin-top:0">¿Cuántas tarimas quieres acomodar juntas?</p>${seg([[1,'1'],[2,'2'],[3,'3']],LV.n,v=>`LV.n=${v};srch()`,1)}${seg([['','Los dos'],[2,'Nivel 2','l2'],[3,'Nivel 3','l3']],LV.l,v=>`LV.l=${v||"''"};srch()`,1)}
+ ${G.map(g=>`<h3>${esc(g.a.name)} · Nivel ${g.l} <span class="mu" style="font-weight:400">${g.L.length} espacio${g.L.length==1?'':'s'}</span></h3><div class="g2">${g.L.map(p=>tile(g.a,p,g.l)).join('')}</div>`).join('')||'<p>No hay espacios con ese lugar libre.</p>'}`}
+/* ===== Espacio y tarima ===== */
+function openPos(a,p,l){SP={a,p,l};mod()}
+const sheet=(l,close,h)=>{$('#m').innerHTML=`<div class="ov" onclick="if(event.target==this){${close}}"><div class="sh l${l}">${h}</div></div>`};
+function setNm(v){const a=ga(SP.a);v=v.trim();a.names=a.names||{};if(v&&v!=SP.p)a.names[SP.p]=v;else delete a.names[SP.p];save();const h=$('#ph');if(h)h.textContent='Espacio '+nm(a,SP.p)+' · Nivel '+SP.l;R()}
+function pick(){const a=ga(SP.a);sheet(SP.l,'SP=null;mod()',`<h2 id="ph">Espacio ${esc(nm(a,SP.p))} · Nivel ${SP.l}</h2><div class="mu" style="margin-bottom:10px">${esc(a.name)}</div>${[1,2,3].map(n=>{const e=gp(SP.a,SP.p,SP.l,n);return `<button class="card" style="${e?'border:2px solid var(--ok)':''}" onclick="openP('${SP.a}',${SP.p},${SP.l},${n})">${e?`<img class="th no" alt="" src="${esc(e.th||noPh)}">`:''}<div><b>Tarima ${n}</b><div class="mu">${e?esc(e.sku||e.dep||'ocupada')+'<br>'+altaT(e):'Vacía · toca para registrar'}</div>${e&&e.cad?cadT(e.cad):''}</div></button>`}).join('')}<label class="f">Nombre del espacio<input value="${esc(nm(a,SP.p))}" onchange="setNm(this.value)"></label><button class="g w" onclick="SP=null;mod()">Cerrar</button>`)}
+function openP(a,p,l,n){$('#toast').hidden=true;UN=null;const e=gp(a,p,l,n);M={a,p,l,s:n,alta:0,sku:'',qty:'',dep:'',notes:'',cad:'',code:'',th:'',...(e||{}),ph:e?[...e.ph]:[],p0:e&&e.ph[0],ex:!!e};mod()}
 function mod(){if(!M)return SP?pick():$('#m').innerHTML='';
-  $('#m').innerHTML=`<div class="ov" onclick="if(event.target==this){M=null;mod()}"><div class="sh l${M.l}"><div class="lb l${M.l}">NIVEL ${M.l}${M.ex?'<span class="dt">Alta: '+fd(M)+'</span>':''}</div>
-  <h2 style="margin:0 0 4px">Espacio ${esc(nm(ga(M.a),M.p))} · Tarima ${M.s} · Nivel ${M.l}</h2><div class="mu" style="margin-bottom:10px">${esc(ga(M.a).name)}</div>
-  <input placeholder="Producto / SKU / código" value="${esc(M.sku)}" oninput="M.sku=this.value">
-  <select onchange="M.dep=this.value"><option value="">Departamento…</option>${['PGC comestible','PGC no comestible','Variedades','Ropa','Electro'].map(d=>`<option ${M.dep==d?'selected':''}>${d}</option>`).join('')}</select>
-  <textarea rows="3" placeholder="Notas (lote, fecha, estado, daños…)" oninput="M.notes=this.value">${esc(M.notes)}</textarea>
-  <div class="ph">${M.ph.map((s,i)=>`<div><img src="${s}" onclick="big(${i})"><b onclick="M.ph.splice(${i},1);mod()">×</b></div>`).join('')}</div>
-  <div class="row" style="margin-bottom:8px"><label class="bt">📷 Tomar foto<input type="file" accept="image/*" capture="environment" hidden onchange="addPh(this)"></label><label class="bt">🖼️ Galería<input type="file" accept="image/*" multiple hidden onchange="addPh(this)"></label></div>
-  <button class="g" style="width:100%;margin-bottom:8px" onclick="live()">🎥 Cámara en vivo</button>
-  <div class="row"><button onclick="saveP()">Guardar</button><button class="g" onclick="M=null;mod()">Cancelar</button></div>
-  ${M.ex?'<button class="g" style="width:100%;margin-top:8px" onclick="MV={a:M.a,l:M.l,p:M.p,s:M.s};mv()">↔️ Mover a otra ubicación</button><button class="d" style="width:100%;margin-top:8px" onclick="clearP()">Vaciar posición</button>':''}
-  </div></div>`}
-async function addPh(el){const fs=[...el.files];for(const f of fs){const s=await shrink(f);if(s)M.ph.push(s)}mod()}
-let ST=null,MV=null;
-function mv(){const a=ga(MV.a),o=(arr,sel)=>arr.map(x=>`<option value="${x[0]}" ${x[0]==sel?'selected':''}>${esc(x[1])}</option>`).join(''),sp=sps(a).map(p=>[p,nm(a,p)]),d=gp(MV.a,MV.p,MV.l,MV.s),same=MV.a==M.a&&MV.p==M.p&&MV.l==M.l&&MV.s==M.s;
-$('#m').innerHTML=`<div class="ov" onclick="if(event.target==this){MV=null;mod()}"><div class="sh l${MV.l}"><div class="lb l${MV.l}">NIVEL ${MV.l}</div><h2 style="margin:0 0 10px">Mover tarima</h2>
-<div class="mu">Pasillo</div><select onchange="MV.a=this.value;MV.p=sps(ga(MV.a))[0];mv()">${o(S.aisles.map(x=>[x.id,x.name]),MV.a)}</select>
-<div class="mu">Nivel</div><select onchange="MV.l=+this.value;mv()">${o([[2,'Nivel 2'],[3,'Nivel 3']],MV.l)}</select>
-<div class="mu">Espacio</div><select onchange="MV.p=+this.value;mv()">${o(sp,MV.p)}</select>
-<div class="mu">Tarima</div><select onchange="MV.s=+this.value;mv()">${o([[1,'Tarima 1'],[2,'Tarima 2'],[3,'Tarima 3']],MV.s)}</select>
-<p class="mu">${same?'Es la ubicación actual.':d?'⚠️ Esa tarima está ocupada ('+esc(d.sku||d.dep||'sin datos')+'). Se intercambiarán de lugar.':'✅ Disponible.'}</p>
-<div class="row"><button ${same?'disabled':''} onclick="doMove()">${d&&!same?'Intercambiar':'Mover aquí'}</button><button class="g" onclick="MV=null;mod()">Cancelar</button></div></div></div>`}
-function doMove(){const src=gp(M.a,M.p,M.l,M.s);if(!src)return;Object.assign(src,{alta:src.alta||src.t||Date.now(),sku:M.sku.trim(),qty:M.qty,dep:M.dep,notes:M.notes,ph:M.ph,t:Date.now()});const dst=gp(MV.a,MV.p,MV.l,MV.s);if(dst&&dst!==src){dst.a=M.a;dst.p=M.p;dst.l=M.l;dst.s=M.s}
-src.a=MV.a;src.p=MV.p;src.l=MV.l;src.s=MV.s;save();cur=src.a;lv=src.l;M=null;SP={a:src.a,p:src.p,l:src.l};MV=null;mod();R()}
-async function live(){
-  $('#m').insertAdjacentHTML('beforeend','<div class="big" id="cam" style="flex-direction:column"><video id="v" autoplay playsinline muted style="max-width:100%;max-height:70%"></video><p id="ce" style="color:#fff;padding:0 16px;text-align:center"></p><div class="row" style="width:100%;padding:12px;box-sizing:border-box"><button onclick="snap()">📸 Capturar</button><button class="g" onclick="stopC()">Cerrar</button></div></div>');
-  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('API de cámara no disponible aquí');
-    ST=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('#v').srcObject=ST}
-  catch(e){$('#ce').textContent='No se pudo abrir la cámara: '+(e.name||'')+' '+(e.message||'')}}
-function snap(){const v=$('#v');if(!v||!v.videoWidth)return;const k=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);M.ph.push(c.toDataURL('image/jpeg',.7));stopC();mod()}
-function stopC(){if(ST){ST.getTracks().forEach(t=>t.stop());ST=null}const e=$('#cam');if(e)e.remove()}
-function big(i){$('#m').insertAdjacentHTML('beforeend',`<div class="big" onclick="this.remove()"><img src="${M.ph[i]}"></div>`)}
-function saveP(){let e=gp(M.a,M.p,M.l,M.s);if(!e){e={a:M.a,p:M.p,l:M.l,s:M.s};S.pallets.push(e)}Object.assign(e,{alta:e.alta||e.t||Date.now(),sku:M.sku.trim(),qty:M.qty,dep:M.dep,notes:M.notes,ph:M.ph,t:Date.now()});save();M=null;mod();R()}
-function clearP(){S.pallets=S.pallets.filter(x=>!(x.a==M.a&&x.p==M.p&&x.l==M.l&&(x.s||1)==M.s));save();M=null;mod();R()}
-load().then(d=>{if(d)S=d;home()});
+ sheet(M.l,'M=null;mod()',`<div class="lb l${M.l}">NIVEL ${M.l}</div><h2>Espacio ${esc(nm(ga(M.a),M.p))} · Tarima ${M.s}</h2><div class="mu" style="margin-bottom:10px">${esc(ga(M.a).name)}</div>
+ <button class="g w" onclick="scan()">Escanear código de barras</button><label class="f">Producto<input id="sku" placeholder="Producto / SKU / código" value="${esc(M.sku)}" oninput="M.sku=this.value"></label>${M.code?`<p class="mu" style="margin-top:0">Código terminado en <b>${esc(M.code.slice(-4))}</b>${S.cat[M.code]?'':'. Es nuevo: revisa el nombre, guarda y la próxima vez saldrá solo.'}</p>`:''}
+ <div class="row"><label class="f" style="flex:2">Departamento<select onchange="M.dep=this.value">${op([['','Elegir…'],...DEPS.map(d=>[d,d])],M.dep)}</select></label><label class="f">Cajas<input type="number" inputmode="numeric" min="0" value="${esc(M.qty)}" oninput="M.qty=this.value"></label></div>
+ <div class="row"><label class="f">Fecha de alta<input id="fa" type="date" max="${iso(Date.now())}" value="${iso(al(M)||Date.now())}" onchange="if(this.value)M.alta=dd(this.value)+432e5"></label><label class="f">Caducidad (si tiene)<input type="date" value="${esc(M.cad)}" onchange="M.cad=this.value"></label></div>
+ <label class="f">Notas<textarea rows="2" placeholder="Lote, estado, daños…" oninput="M.notes=this.value">${esc(M.notes)}</textarea></label>
+ <div class="ph">${M.ph.map((s,i)=>`<div><img alt="Foto ${i+1}" src="${esc(s)}" onclick="big(${i})"><button aria-label="Quitar foto" onclick="M.ph.splice(${i},1);mod()">×</button></div>`).join('')}</div>
+ <div class="row" style="margin-bottom:8px"><label class="bt">📷 Tomar foto<input type="file" accept="image/*" capture="environment" hidden onchange="addPh(this)"></label><label class="bt">🖼️ Galería<input type="file" accept="image/*" multiple hidden onchange="addPh(this)"></label></div><button class="g w" onclick="live()">🎥 Cámara en vivo</button>
+ <div class="row" style="margin-bottom:8px"><button onclick="saveP()">Guardar</button><button class="g" onclick="M=null;mod()">Cancelar</button></div>
+ ${M.ex?'<button class="g w" onclick="MV={a:M.a,l:M.l,p:M.p,s:M.s};mv()">↔️ Mover a otra ubicación</button><button class="d w" onclick="clearP()">Vaciar posición</button>':''}`)}
+function shrink(f){return new Promise(r=>{const fr=new FileReader();fr.onerror=()=>r(null);fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.onerror=()=>r(null);i.src=fr.result};fr.readAsDataURL(f)})}
+async function addPh(el){for(const f of [...el.files]){const s=await shrink(f);if(s&&M)M.ph.push(s)}mod()}
+// Miniaturas chicas para las listas (las fotos completas pesan mucho)
+let TB=false;
+async function thumbs(){if(TB)return;TB=true;let n=0,p;while(p=S.pallets.find(p=>p.ph.length&&!p.th)){const src=p.ph[0];p.th=await new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=112/Math.min(i.width,i.height);c.width=c.height=112;c.getContext('2d').drawImage(i,(112-i.width*k)/2,(112-i.height*k)/2,i.width*k,i.height*k);r(c.toDataURL('image/jpeg',.7))};i.onerror=()=>r(noPh);i.src=src});n++}TB=false;if(n){save();rs();if(SP&&!M)mod()}}
+function big(i){$('#m').insertAdjacentHTML('beforeend',`<div class="big" onclick="this.remove()"><img alt="" src="${esc(M.ph[i])}"></div>`)}
+const data=()=>({sku:M.sku.trim(),qty:M.qty,dep:M.dep,notes:M.notes,cad:M.cad,code:M.code,ph:M.ph,th:M.ph[0]===M.p0?M.th:'',alta:M.alta||Date.now(),t:Date.now()});
+function saveP(){let e=gp(M.a,M.p,M.l,M.s);if(!e){e={a:M.a,p:M.p,l:M.l,s:M.s};S.pallets.push(e)}Object.assign(e,data());if(M.code&&e.sku)S.cat[M.code]={n:e.sku,d:e.dep};save();M=null;mod();R();thumbs()}
+function clearP(){const b=snap(),n=M.sku||'Tarima';S.pallets=S.pallets.filter(x=>!(x.a==M.a&&x.p==M.p&&x.l==M.l&&x.s==M.s));save();M=null;mod();R();did(n+': posición vaciada',b)}
+function mv(){const a=ga(MV.a),d=gp(MV.a,MV.p,MV.l,MV.s),same=MV.a==M.a&&MV.p==M.p&&MV.l==M.l&&MV.s==M.s,s=(l,k,o,x)=>`<label class="f">${l}<select onchange="MV.${k}=${x||'+this.value'};mv()">${op(o,MV[k])}</select></label>`;
+ sheet(MV.l,'MV=null;mod()',`<div class="lb l${MV.l}">NIVEL ${MV.l}</div><h2 style="margin-bottom:10px">Mover tarima</h2>${s('Pasillo','a',S.aisles.map(x=>[x.id,x.name]),'this.value;MV.p=sps(ga(MV.a))[0]')}${s('Nivel','l',[[2,'Nivel 2'],[3,'Nivel 3']])}${s('Espacio','p',sps(a).map(p=>[p,nm(a,p)+' · '+(3-at(a.id,p,MV.l).length)+' libres']))}${s('Tarima','s',[[1,'Tarima 1'],[2,'Tarima 2'],[3,'Tarima 3']])}
+ <p class="mu">${same?'Es la ubicación actual.':d?'⚠️ Esa tarima está ocupada ('+esc(d.sku||'sin datos')+'). Se intercambiarán de lugar.':'✅ Disponible.'}</p><div class="row"><button ${same?'disabled style="opacity:.5"':''} onclick="doMove()">${d&&!same?'Intercambiar':'Mover aquí'}</button><button class="g" onclick="MV=null;mod()">Cancelar</button></div>`)}
+function doMove(){const src=gp(M.a,M.p,M.l,M.s);if(!src)return;const b=snap();Object.assign(src,data());const dst=gp(MV.a,MV.p,MV.l,MV.s);if(dst&&dst!==src)Object.assign(dst,{a:M.a,p:M.p,l:M.l,s:M.s});Object.assign(src,MV);save();cur=src.a;lv=src.l;M=null;MV=null;SP=null;mod();R();thumbs();did((src.sku||'Tarima')+' se movió a '+nm(ga(src.a),src.p),b)}
+/* ===== Cámara y escáner ===== */
+let ST=null,SC=0;
+const camErr=e=>e&&e.name=='NotAllowedError'?'La app no tiene permiso para usar la cámara. Actívalo en los ajustes del sitio en Chrome.':'No se pudo abrir la cámara: '+((e&&(e.message||e.name))||e);
+async function openCam(w){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no disponible aquí');const n=SC,s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:w}},audio:false});if(n!=SC||!$('#v')){s.getTracks().forEach(t=>t.stop());return false}ST=s;$('#v').srcObject=s;return true}
+function stopC(){SC++;if(ST){ST.getTracks().forEach(t=>t.stop());ST=null}const e=$('#cam');if(e)e.remove()}
+async function live(){stopC();$('#m').insertAdjacentHTML('beforeend','<div class="big cam" id="cam"><video id="v" autoplay playsinline muted></video><p id="ce"></p><div class="row"><button onclick="shot()">📸 Capturar</button><button class="g" onclick="stopC()">Cerrar</button></div></div>');try{await openCam(1280)}catch(e){const c=$('#ce');if(c)c.textContent=camErr(e)}}
+function shot(){const v=$('#v');if(!v||!v.videoWidth||!M)return;const k=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);M.ph.push(c.toDataURL('image/jpeg',.7));stopC();mod()}
+// Lector: usa el de Chrome si existe; si no, la librería zxing.js
+let RD=null,NB=false; // NB: el lector de Chrome falló en este celular
+async function reader(){if(RD)return RD;const F=['ean_13','ean_8','upc_a','upc_e','itf','code_128'];
+ try{if(!NB&&'BarcodeDetector' in window){const ok=await BarcodeDetector.getSupportedFormats(),f=F.filter(x=>ok.includes(x));if(f.includes('ean_13')){const d=new BarcodeDetector({formats:f});return RD=async v=>{const r=await d.detect(v);return r[0]?r[0].rawValue:''}}}}catch(e){}
+ await new Promise((r,x)=>{const s=document.createElement('script');s.src='zxing.js';s.onload=r;s.onerror=()=>x(new Error('falta el archivo zxing.js'));document.head.appendChild(s)});
+ const Z=ZXing,B=Z.BarcodeFormat,m=new Z.MultiFormatReader(),c=document.createElement('canvas');m.setHints(new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[B.EAN_13,B.EAN_8,B.UPC_A,B.UPC_E,B.ITF,B.CODE_128]],[Z.DecodeHintType.TRY_HARDER,true]]));
+ return RD=async v=>{const k=Math.min(1,900/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);try{return m.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()}catch(e){return''}}}
+async function scan(){stopC();const n=SC;$('#m').insertAdjacentHTML('beforeend','<div class="big cam" id="cam"><div class="vf"><video id="v" autoplay playsinline muted></video></div><p id="ce" role="status">Pon el código dentro del cuadro.</p><div class="row"><input id="cm" inputmode="numeric" aria-label="Código a mano" placeholder="O escribe el código" style="margin:0"><button style="flex:none" onclick="const c=$(\'#cm\').value.trim();if(c)scanned(c)">Usar</button></div><div class="row"><button class="g" id="tq" hidden onclick="torch()">🔦 Luz</button><button class="g" onclick="stopC()">Cerrar</button></div></div>');
+ try{if(!await openCam(1280))return;try{const c=ST.getVideoTracks()[0].getCapabilities();if(c.torch)$('#tq').hidden=false}catch(e){}
+  let read=await reader(),last='',er=0;while(n==SC){const v=$('#v');if(v&&v.videoWidth){let t='';try{t=await read(v)}catch(e){if(++er>8&&!NB){NB=true;RD=null;read=await reader()}}if(n!=SC)return;if(t&&t==last)return scanned(t);last=t||last}await new Promise(r=>setTimeout(r,120))}}
+ catch(e){const c=$('#ce');if(c&&n==SC)c.textContent=camErr(e)}}
+let TQ=false;function torch(){TQ=!TQ;ST&&ST.getVideoTracks()[0].applyConstraints({advanced:[{torch:TQ}]}).catch(()=>{})}
+// Código leído: los UPC de 12 dígitos a veces llegan con un 0 adelante. Si ya se conoce, llena producto y departamento
+function scanned(c){stopC();TQ=false;if(!M)return;c=c.trim();if(/^0\d{12}$/.test(c))c=c.slice(1);const k=S.cat[c];M.code=c;if(k){M.sku=k.n;M.dep=k.d};try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}mod();if(!k&&!M.sku)$('#sku').focus()}
+/* ===== Arranque ===== */
+load().then(d=>{if(d&&d.aisles)S=norm(d);home();thumbs()}).catch(()=>{RO=true;home();ban('read')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script></body></html>

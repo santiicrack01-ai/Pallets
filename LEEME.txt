@@ -8,4 +8,4 @@ PALLETS BODEGA (app instalable, funciona sin internet)
 PASAR TUS DATOS: en la version de Claude, Exportar (pantalla de pasillos) y guarda el .json.
 En la app nueva, Importar y elige ese archivo.
 
-Para actualizar la app: reemplaza index.html, sube de nuevo y cambia 'bodega-v2' en sw.js por 'bodega-v3'.
+Para actualizar la app: reemplaza index.html, sube de nuevo y cambia 'bodega-v4' en sw.js por 'bodega-v5'.
